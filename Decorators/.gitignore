@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.venv/
+tempCodeRunnerFile.py
+.ipynb_checkpoints/
+function_output.txt
+some_test_data.txt
