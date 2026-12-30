@@ -1,5 +1,6 @@
 import sys
 from datetime import datetime
+from functools import wraps
 
 
 def print_with_time():
@@ -20,6 +21,7 @@ def print_with_time():
 
 
 def timed_output(function):
+    @wraps(function)
     def wrapper(*args, **kwargs):
         original_write = sys.stdout.write
 
@@ -41,6 +43,7 @@ def timed_output(function):
 
 def redirect_output(filepath):
     def decorator(function):
+        @wraps(function)
         def wrapper(*args, **kwargs):
             original_stdout = sys.stdout
             with open(filepath, 'w', encoding='utf-8') as file:
